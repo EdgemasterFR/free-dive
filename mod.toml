@@ -1,0 +1,10 @@
+#:schema https://longshot.magicbean.dev/schemas/mod.schema.json
+id = "edgemasterfr/free-dive"
+name = "Free Dive"
+version = "2.9.0"
+author = "EdgemasterFR"
+description = "Dive head first from any height: hold the jump button in the air and Link enters the water cleanly, with no splash damage and no stop at the surface."
+longDescription = "README.md"
+license = "MIT"
+sourceCode = "https://github.com/EdgemasterFR/free-dive"
+permissions = ["exefs"]

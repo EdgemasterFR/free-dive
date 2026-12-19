@@ -1,0 +1,75 @@
+// Free Dive 2.9 - Longshot 4.x and emulators, game 1.1.1 (build e0f3ccfa...)
+// Unlimited diving: hold the dive button = go down, hold the rise button = go up, nothing = stay at your depth.
+// Animations: diving, swimming flat, waiting flat, rising. Depth gauge hidden.
+@nsobid-E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348
+@flag offset_shift 0x100
+
+@enabled
+// call the hook instead of the dive movement (the hook calls it first) (was 2C020094)
+0280E930 34DF5094
+// always evaluate the end-of-dive checks (was 48012837)
+0280E960 0A000014
+// the stall timer no longer runs down (was 28030036)
+0280E9A0 19000014
+// no limit on the number of strokes (was 2C010054)
+0280EA18 1F2003D5
+// releasing the dive key no longer ends the dive (was 09030052)
+0280EA1C E9031F2A
+// no depth limit (was 6DF9FF54)
+0280EA38 CBFFFF17
+// full horizontal speed under water (was half) (was 01102C1E)
+0280F2D0 01102E1E
+// diving no longer blocks events, so changing area under water no longer freezes the game for 8 seconds (was 2ADA9F36)
+00E58F40 D1FEFF17
+// dive gauge: its ratio reads as 0, so it never opens (1/3) (was 00B842BD)
+033F4C7C 00E4002F
+// dive gauge (2/3) (was 20B942BD)
+033F4D3C 00E4002F
+// dive gauge (3/3) (was 00B942BD)
+033F4D50 00E4002F
+// the hook routine, in the padding after the code
+03C46600 FD7BBEA9FD030091F622AF9751000094
+03C46610 080140F9C801203789089852E90FA072
+03C46620 1F0109EAA1010054E00314AAD5C6C897
+03C46630 0110281E0020211E4A0080526B008052
+03C46640 6AC18A1A00E4002F0F0000142A008052
+03C46650 00103C1E0C000014A12243BD2139211E
+03C46660 02902E1E2020221EA50000547F2600B9
+03C46670 0A00805200E4002F030000148A008052
+03C46680 00102C1EEA1300B9000740F9080040F9
+03C46690 085140F900013FD60010231EE00318AA
+03C466A0 54F93397EA1340B9EA030034692E40B9
+03C466B0 2B7D08534B0000352B0080527F010A6B
+03C466C0 20030054291D001229210A2A692E00B9
+03C466D0 89080090295137915F05007160010054
+03C466E0 890C00B0295522915F090071E0000054
+03C466F0 C90D00B0293D1D915F0D007160000054
+03C46700 690D009029391691E90F00F9E00314AA
+03C46710 E1031FAAE2630091E301805284008052
+03C46720 D4B23397FD7BC2A8C0035FD6
+// swim selector: a hit no longer ends the dive (the hearts are still taken, the dive goes on) (was A8031837: tbnz w8,#3,0x2b441bc)
+02B44148 7A094414
+// the routine for it: while the dive flags of the player are set, the hit reaction is skipped
+03C46730 A8001836893A79393F051D7241000054
+03C46740 9FF6BB1782F6BB17
+// swim selector: touching a wall or a ledge while diving no longer throws you out of the dive (the "step on" exit is skipped) (was E0010036)
+02B44470 0F000014
+// swim selector: the dive can be started again under water, not only when floating at the surface (was 68011036)
+02B44864 1F2003D5
+// the dive routine asks this one first: the water surface is read as it is now (it was the one recorded when the dive began), and with the dive key up, closer than 1.25 m to the surface, the dive ends (the body no longer hangs above the water)
+03C46750 090740F9290100B4291140F9E90000B4
+03C46760 290941F9A90000B4217940BD2820201E
+03C46770 4D000054293940BD882A40F9090140F9
+03C46780 E9002037A12243BD2139211E02902E1E
+03C46790 2020221E450000547F2600B9C0035FD6
+// swim selector: deep under water (2.5 m or more) the dive starts again by itself, for instance after a change of area (was E0000036: tbz w0,#0,0x2b44890)
+02B44874 2F074414
+03C46530 C003003768EA47B91F05007180030054
+03C46540 690E40F9490300B42A3941F90A0300B4
+03C46550 4A2940F9CA0200B44A1140F98A0200B4
+03C46560 4A0940F94A0200B44A0540F90A0200B4
+03C46570 4A1140F9CA0100B44A0941F98A0100B4
+03C46580 407940BD0820201E2D010054403940BD
+03C46590 212143BD0038211E0190201E0020211E
+03C465A0 6B000054BFF8BB17B4F8BB17B9F8BB17
+@stop
